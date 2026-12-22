@@ -1,3 +1,4 @@
+import { BrandLoader } from "@/src/components/shared/brand/brand-loader";
 import {
   assertChatOwner,
   getAuthenticatedUser,
@@ -102,11 +103,7 @@ async function ChatContent({ params }: ChatPageProps) {
 
 export default function ChatPage({ params }: ChatPageProps) {
   return (
-    <Suspense
-      fallback={
-        <div className="flex flex-1 flex-col bg-transparent h-full overflow-hidden" />
-      }
-    >
+    <Suspense fallback={<BrandLoader />}>
       <ChatContent params={params} />
     </Suspense>
   );

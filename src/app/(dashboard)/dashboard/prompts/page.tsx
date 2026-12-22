@@ -1,3 +1,4 @@
+import { BrandLoader } from "@/src/components/shared/brand/brand-loader";
 import { getWorkspaces } from "@/src/lib/actions/workspaces";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -22,11 +23,7 @@ async function PromptsContent() {
 
 export default function PromptsPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="flex flex-1 flex-col h-full overflow-hidden px-1 pt-4 pb-4 sm:px-4 sm:pt-8 max-w-5xl w-full mx-auto" />
-      }
-    >
+    <Suspense fallback={<BrandLoader />}>
       <PromptsContent />
     </Suspense>
   );

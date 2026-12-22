@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLoader } from "@/src/components/shared/brand/brand-loader";
 import { ChatsList } from "@/src/components/shared/dashboard/chats-list";
 import { WorkspaceCreateModel } from "@/src/components/shared/dashboard/workspace-create-model";
 import { Button } from "@/src/components/ui/button";
@@ -62,11 +63,7 @@ function DashboardContent() {
   const anyCreating = isCreatingTop || isCreatingCenter;
 
   if (activeWorkspaceId && isLoading) {
-    return (
-      <div className="flex-1 flex items-center justify-center bg-transparent h-full">
-        <Loader2 className="h-4 w-4 animate-spin text-muted-foreground/30" />
-      </div>
-    );
+    return <BrandLoader />;
   }
 
   if (activeWorkspaceId) {
@@ -229,13 +226,7 @@ function DashboardContent() {
 
 export default function DashboardPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="flex-1 flex items-center justify-center bg-transparent h-full">
-          <Loader2 className="h-4 w-4 animate-spin text-muted-foreground/30" />
-        </div>
-      }
-    >
+    <Suspense fallback={<BrandLoader />}>
       <DashboardContent />
     </Suspense>
   );

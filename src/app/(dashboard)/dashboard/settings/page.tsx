@@ -1,4 +1,5 @@
 import { getSubscriptionCancelAt } from "@/src/lib/actions/stripe";
+import { BrandLoader } from "@/src/components/shared/brand/brand-loader";
 import { getUserSubscription } from "@/src/lib/actions/subscription";
 import { getUserMetadata } from "@/src/lib/actions/user";
 import { getStripePlans } from "@/src/lib/stripe/plans";
@@ -75,9 +76,7 @@ async function SettingsContent() {
 
 export default function SettingsPage() {
   return (
-    <Suspense
-      fallback={<div className="mx-auto w-full max-w-5xl space-y-8 pb-10" />}
-    >
+    <Suspense fallback={<BrandLoader />}>
       <SettingsContent />
     </Suspense>
   );

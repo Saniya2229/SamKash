@@ -1,3 +1,4 @@
+import { BrandLoader } from "@/src/components/shared/brand/brand-loader";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { LandingPage } from "./_components";
@@ -10,7 +11,7 @@ async function DynamicLandingPage() {
 
 export default function Home() {
   return (
-    <Suspense fallback={<div className="min-h-screen" />}>
+    <Suspense fallback={<BrandLoader size={56} fullScreen />}>
       <DynamicLandingPage />
     </Suspense>
   );
