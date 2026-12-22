@@ -24,7 +24,7 @@ A structured AI productivity workspace: workspaces, persistent streaming chats, 
 
 ## Live demo
 
-> Live URL: sam-kash-13xta0l0r-saniyas-projects-e6746897.vercel.app
+> 🔗 **Live Demo:** [https://sam-kash-neon.vercel.app](https://sam-kash-neon.vercel.app)
 
 ---
 
