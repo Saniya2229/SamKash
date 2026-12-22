@@ -24,7 +24,7 @@ A structured AI productivity workspace: workspaces, persistent streaming chats, 
 
 ## Live demo
 
-> Live URL: _coming soon_ (will be added after the Vercel deployment).
+> Live URL: sam-kash-13xta0l0r-saniyas-projects-e6746897.vercel.app
 
 ---
 
