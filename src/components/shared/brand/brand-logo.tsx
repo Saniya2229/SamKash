@@ -12,7 +12,7 @@ interface BrandLogoProps {
   nameClassName?: string;
 }
 
-const DEFAULT_NAME_CLASS = "text-base font-semibold tracking-tight sm:text-lg";
+const DEFAULT_NAME_CLASS = "text-base sm:text-lg";
 
 export function BrandLogo({
   size = 40,
@@ -27,22 +27,31 @@ export function BrandLogo({
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       {/* Light theme: dark logo */}
       <Image
-        src="/brand/logo-light.png"
+        src="/brand/ks-logo-light.png"
         alt={alt}
         width={size}
         height={size}
-        className="shrink-0 dark:hidden"
+        className="shrink-0 rounded-xl object-contain ring-1 ring-primary/20 shadow-sm dark:hidden"
       />
       {/* Dark theme: light logo */}
       <Image
-        src="/brand/logo-dark.png"
+        src="/brand/ks-logo-dark.png"
         alt={alt}
         width={size}
         height={size}
-        className="hidden shrink-0 dark:block"
+        className="hidden shrink-0 rounded-xl object-contain ring-1 ring-primary/30 shadow-sm dark:block"
       />
       {showName && (
-        <span className={nameClassName ?? DEFAULT_NAME_CLASS}>
+        <span
+          className={cn(
+            "font-brand font-bold tracking-[0.02em] bg-clip-text text-transparent",
+            nameClassName ?? DEFAULT_NAME_CLASS,
+          )}
+          style={{
+            backgroundImage:
+              "linear-gradient(90deg, var(--foreground) 0%, var(--foreground) 44%, #818cf8 46%, #38bdf8 100%)",
+          }}
+        >
           {PROJECT_NAME}
         </span>
       )}

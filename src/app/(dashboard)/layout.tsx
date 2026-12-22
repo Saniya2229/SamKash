@@ -1,3 +1,4 @@
+import { BrandLoader } from "@/src/components/shared/brand/brand-loader";
 import { DashboardFrame } from "@/src/components/shared/dashboard/dashboard-frame";
 import { getUserSubscription } from "@/src/lib/actions/subscription";
 import { getUserMetadata } from "@/src/lib/actions/user";
@@ -36,7 +37,7 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <Suspense fallback={<div className="flex h-dvh w-full bg-transparent" />}>
+    <Suspense fallback={<BrandLoader size={56} fullScreen />}>
       <DashboardShell>{children}</DashboardShell>
     </Suspense>
   );
